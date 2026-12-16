@@ -1,0 +1,13 @@
+{
+  "name": "@aegisora-example-mcp-enforcement",
+  "version": "4.5.1",
+  "private": true,
+  "description": "MCP tool execution guarded by Aegisora runtime governance.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.cjs"
+  },
+  "dependencies": {
+    "@aegisora/sdk": "workspace:*"
+  }
+}

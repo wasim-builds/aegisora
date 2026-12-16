@@ -83,5 +83,44 @@ pnpm install
 pnpm build
 pnpm typecheck
 pnpm test
-pnpm --filter "@aegisora/example-langgraph-agent-governance" start
 ```
+
+## Example: Vercel AI SDK + Aegisora
+
+```bash
+pnpm --filter "@aegisora-example-vercel-ai-sdk" start
+```
+
+Shows safe tool (ALLOW) and dangerous tool (BLOCK/ESCALATE).
+
+## Example: MCP tool enforcement
+
+```bash
+pnpm --filter "@aegisora-example-mcp-enforcement" start
+```
+
+Demonstrates MCP tool call interception and policy evaluation.
+
+## Example: OpenTelemetry tracing
+
+```bash
+pnpm --filter "@aegisora-example-opentelemetry-tracing" start
+```
+
+Shows decision tracing with OpenTelemetry spans.
+
+## Benchmark: Gate latency
+
+```bash
+pnpm --filter "@aegisora/runtime" benchmark:gate-latency
+```
+
+Measures p50/p95/p99 for ALLOW, ESCALATE, BLOCK decisions.
+
+## Benchmark: Security scenarios
+
+```bash
+cd benchmark-security && pnpm start
+```
+
+Runs 5 reproducible security benchmark scenarios.

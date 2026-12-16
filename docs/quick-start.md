@@ -18,7 +18,13 @@ The runtime evaluates each consequential action and returns an ALLOW, BLOCK or E
 
 See `examples/langgraph-agent-governance/README.md` for details.
 
-## 4. Optional: live provider trace
+## 4. More examples
+
+- **Vercel AI SDK**: `pnpm --filter "@aegisora-example-vercel-ai-sdk" start`
+- **MCP enforcement**: `pnpm --filter "@aegisora-example-mcp-enforcement" start`  
+- **OpenTelemetry tracing**: `pnpm --filter "@aegisora-example-opentelemetry-tracing" start`
+
+## 5. Optional: live provider trace
 
     pnpm test:live
 

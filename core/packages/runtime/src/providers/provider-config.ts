@@ -1,7 +1,9 @@
 export interface ProviderConfig {
-  provider: "openai" | "anthropic" | "gemini" | "groq";
+  provider: "openai" | "anthropic" | "gemini" | "groq" | "litellm";
 
   apiKey?: string;
+
+  apiBase?: string;
 
   defaultModel: string;
 }

@@ -1,0 +1,209 @@
+openapi: 3.0.3
+info:
+  title: Aegisora v1alpha1 Governance Contract
+  version: 1.0.0-alpha
+  description: |
+    Contract for the Go enforcement sidecar and FastAPI control plane.
+    
+    Defines execution intents, ALLOW/BLOCK/ESCALATE decisions, policy bundles,
+    audit events, review requests, and health/readiness.
+
+servers:
+  - url: http://localhost:8081
+    description: Local sidecar
+
+paths:
+  /v1/execute:
+    post:
+      summary: Execute an intent through the governance boundary
+      operationId: executeIntent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecutionIntent'
+      responses:
+        '200':
+          description: Decision response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DecisionEnvelope'
+
+  /v1/health:
+    get:
+      summary: Health check
+      operationId: health
+      responses:
+        '200':
+          description: Health status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+
+  /v1/policy/active:
+    get:
+      summary: Get active policy bundle
+      operationId: getActivePolicy
+      responses:
+        '200':
+          description: Active policy bundle
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyBundle'
+
+  /v1/audit/batch:
+    post:
+      summary: Submit audit event batch
+      operationId: submitAuditBatch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuditBatch'
+      responses:
+        '200':
+          description: Batch acknowledged
+
+components:
+  schemas:
+    ExecutionIntent:
+      type: object
+      required:
+        - requestId
+        - agentId
+        - capability
+        - input
+      properties:
+        requestId:
+          type: string
+          format: uuid
+          description: Request correlation ID
+        agentId:
+          type: string
+          description: Canonical agent identity
+        capability:
+          type: string
+          description: Canonical capability being requested
+        input:
+          type: object
+          description: Input payload
+        context:
+          type: object
+          description: Additional context
+
+    DecisionEnvelope:
+      type: object
+      required:
+        - decisionId
+        - decision
+        - reasonCode
+        - policyVersion
+        - timestamp
+      properties:
+        decisionId:
+          type: string
+          format: uuid
+        requestId:
+          type: string
+          format: uuid
+        correlationId:
+          type: string
+        decision:
+          type: string
+          enum: [ALLOW, BLOCK, ESCALATE]
+        reasonCode:
+          type: string
+        reason:
+          type: string
+        riskScore:
+          type: number
+        policyVersion:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    PolicyBundle:
+      type: object
+      required:
+        - bundleId
+        - version
+        - scope
+        - expiresAt
+        - signature
+      properties:
+        bundleId:
+          type: string
+          format: uuid
+        version:
+          type: string
+        scope:
+          type: object
+          properties:
+            tenantId:
+              type: string
+            agentId:
+              type: string
+        expiresAt:
+          type: string
+          format: date-time
+        signature:
+          type: string
+          description: HMAC signature of bundle contents
+
+    AuditBatch:
+      type: object
+      required:
+        - events
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEvent'
+
+    AuditEvent:
+      type: object
+      required:
+        - eventId
+        - decisionId
+        - requestId
+        - agentId
+        - timestamp
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        decisionId:
+          type: string
+          format: uuid
+        requestId:
+          type: string
+          format: uuid
+        agentId:
+          type: string
+        capability:
+          type: string
+        decision:
+          type: string
+        enforcementStatus:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unhealthy]
+        activePolicyVersion:
+          type: string
+        timestamp:
+          type: string
+          format: date-time

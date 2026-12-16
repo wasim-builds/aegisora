@@ -8,7 +8,7 @@
     "scripts": {
         "build": "tsc",
         "typecheck": "tsc --noEmit",
-        "test": "npx tsx test/analyzer-object-input.test.ts && npx tsx test/prompt-injection-labelled.test.ts"
+        "test": "npx tsx test/analyzer-object-input.test.ts && npx tsx test/prompt-injection-labelled.test.ts && npx tsx test/pii-detector.test.ts"
     },
     "dependencies": {
         "@aegisora/core": "workspace:*"

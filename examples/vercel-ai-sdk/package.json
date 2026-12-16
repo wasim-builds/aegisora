@@ -1,0 +1,15 @@
+{
+  "name": "@aegisora/example-vercel-ai-sdk",
+  "version": "4.5.1",
+  "private": true,
+  "description": "Vercel AI SDK tool calls guarded by Aegisora runtime governance.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.cjs",
+    "test": "node index.cjs"
+  },
+  "dependencies": {
+    "@aegisora/sdk": "workspace:*",
+    "ai": "^3.4.0"
+  }
+}

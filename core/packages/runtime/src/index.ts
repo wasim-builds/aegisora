@@ -284,6 +284,7 @@ export type {
 
 export { createApprovalController } from "./approval/approval-controller";
 export { createHmacApproverVerifier } from "./approval/approver-auth";
+export { createOidcApproverVerifier } from "./approval/oidc-approver-verifier";
 export type {
   ApproverVerifier,
   VerifiedApprover,

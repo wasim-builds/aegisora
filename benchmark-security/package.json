@@ -1,0 +1,13 @@
+{
+  "name": "@aegisora-benchmark-security",
+  "version": "4.5.1",
+  "private": true,
+  "description": "Reproducible security benchmark for Aegisora runtime governance.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node benchmark.cjs"
+  },
+  "dependencies": {
+    "@aegisora/sdk": "workspace:*"
+  }
+}
